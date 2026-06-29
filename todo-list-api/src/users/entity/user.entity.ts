@@ -1,0 +1,20 @@
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { TodoEntity } from '../../todos/entity/todo.entity';
+
+@Entity('users')
+export class UserEntity {
+  @PrimaryGeneratedColumn('uuid')
+  id!: string;
+
+  @Column()
+  name!: string;
+
+  @Column({ unique: true })
+  email!: string;
+
+  @Column({ select: false })
+  passwordHash!: string;
+
+  @OneToMany(() => TodoEntity, (todo) => todo.user)
+  todos!: TodoEntity[];
+}
